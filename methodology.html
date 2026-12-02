@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology · XAR Defense Analysis</title>
+  <meta name="description" content="Data sources, News Strength Index scoring rules, and the four projection models used in the XAR Defense Analysis.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">XAR <span>Defense</span> Analysis</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="methodology.html" aria-current="page">Methodology</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="projections.html">Projection Log</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <div class="container">
+        <h1>Methodology</h1>
+        <p>What data goes in, how defense news is scored, and which models turn it into projections.</p>
+      </div>
+    </div>
+
+    <div class="container content">
+      <section class="prose" aria-labelledby="data">
+        <h2 id="data">Data sources</h2>
+        <ul>
+          <li><strong>XAR and S&amp;P 500 price history</strong> from Yahoo Finance. The S&amp;P 500 is used to separate market-wide moves from defense-specific ones.</li>
+          <li><strong>Geopolitical risk data.</strong></li>
+          <li><strong>Defense news headlines</strong>, scored by the News Strength Index below.</li>
+          <li><strong>Analyst consensus price targets</strong> for XAR's top holdings, used as the benchmark every model is compared against.</li>
+        </ul>
+        <p class="placeholder">[Exact date ranges and dataset versions coming in Phase 1]</p>
+      </section>
+
+      <section aria-labelledby="nsi">
+        <h2 id="nsi">News Strength Index</h2>
+        <div class="prose">
+          <p>The News Strength Index is a custom index that works like card counting. Each defense news article is scored +1, 0, or −1, and the running count tracks whether the news flow is leaning toward or away from defense spending.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Article scoring rules</caption>
+            <thead>
+              <tr><th scope="col">Score</th><th scope="col">Meaning</th><th scope="col">Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="score">+1</td><td>Supportive of defense demand</td><td>Conflict escalation, budget increases, major contract wins</td></tr>
+              <tr><td class="score">0</td><td>Neutral</td><td>Articles with no clear directional signal</td></tr>
+              <tr><td class="score">−1</td><td>Negative for defense demand</td><td>Ceasefires, budget cuts, program cancellations</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="placeholder prose">[Index construction details and history coming in Phase 3]</p>
+      </section>
+
+      <section class="prose" aria-labelledby="models">
+        <h2 id="models">Models</h2>
+        <p>Four models are planned. Each one's projections are compared against analyst consensus.</p>
+
+        <h3>1. Baseline Monte Carlo simulation</h3>
+        <p>Simulates many possible future price paths for XAR from its historical behavior. This is the reference point the other models have to improve on.</p>
+
+        <h3>2. Monte Carlo adjusted by the News Strength Index</h3>
+        <p>The same simulation, with its assumptions shifted according to the current News Strength Index reading.</p>
+
+        <h3>3. Factor regression</h3>
+        <p>Estimates how much of XAR's movement is explained by the broader market and by defense-specific drivers.</p>
+
+        <h3>4. Event studies</h3>
+        <p>Measures how XAR has behaved around specific events: conflict outbreaks and National Defense Authorization Act (NDAA) signings.</p>
+
+        <p class="placeholder">[Model specifications and parameters coming in Phase 4]</p>
+      </section>
+
+      <section class="prose" aria-labelledby="rules">
+        <h2 id="rules">Ground rules</h2>
+        <ul>
+          <li><strong>No hindsight in backtests.</strong> A backtest may only use information that was available on the date being tested.</li>
+          <li><strong>Log before outcome.</strong> Every projection is recorded in the <a href="projections.html">Projection Log</a> when it is made, then checked against the actual outcome later.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>For research and education only.</strong> Nothing on this site is investment advice.</p>
+      <p>Source code on <a href="https://github.com/wtmahoney24-design/XAR-Defense-Website">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

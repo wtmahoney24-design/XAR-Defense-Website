@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XAR Defense Analysis</title>
+  <meta name="description" content="A research project studying what drives the price of the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR) and whether driver-based projections can beat simple benchmarks.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">XAR <span>Defense</span> Analysis</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="projections.html">Projection Log</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Research project</p>
+        <h1 id="page-title">XAR Defense Analysis</h1>
+        <p class="question"><strong>The core question:</strong> What drives the price of the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR), and can projections built from those drivers beat simple benchmarks?</p>
+      </div>
+    </section>
+
+    <div class="container content">
+      <section class="prose" aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <p>The XAR Defense Analysis studies what moves XAR, an equal-weighted basket of aerospace and defense companies. It combines price history, geopolitical risk data, and a custom News Strength Index that scores defense headlines, then builds price projections from four models and compares them against analyst consensus. Every projection is logged when it is made and checked later against the actual outcome, with no hindsight allowed in backtests.</p>
+
+        <h2 id="tricky">Why it's tricky</h2>
+        <ul>
+          <li><strong>It's a basket.</strong> XAR holds many companies, so the analysis has to separate market-wide moves from defense-specific drivers.</li>
+          <li><strong>It's equal-weighted.</strong> Smaller firms matter as much as large contractors like Lockheed Martin and RTX.</li>
+          <li><strong>It's partly commercial aerospace.</strong> Those holdings make air-travel demand a factor too.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="explore">
+        <h2 id="explore">Explore the project</h2>
+        <ul class="card-grid">
+          <li class="card">
+            <h3><a href="methodology.html">Methodology</a></h3>
+            <p>Data sources, the News Strength Index scoring rules, and the four models.</p>
+          </li>
+          <li class="card">
+            <h3><a href="roadmap.html">Roadmap</a></h3>
+            <p>The six project phases, from setup to evaluation, and where each one stands.</p>
+          </li>
+          <li class="card">
+            <h3><a href="projections.html">Projection Log</a></h3>
+            <p>Every projection, recorded before the outcome is known and checked against it later.</p>
+          </li>
+          <li class="card">
+            <h3><a href="about.html">About</a></h3>
+            <p>The project, its author, and the research-only disclaimer.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>For research and education only.</strong> Nothing on this site is investment advice.</p>
+      <p>Source code on <a href="https://github.com/wtmahoney24-design/XAR-Defense-Website">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
