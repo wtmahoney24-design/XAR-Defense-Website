@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projection Log · XAR Defense Analysis</title>
+  <meta name="description" content="Every XAR price projection, logged when it is made and checked later against the actual outcome.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/projections.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">XAR <span>Defense</span> Analysis</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="projections.html" aria-current="page">Projection Log</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <div class="container">
+        <h1>Projection Log</h1>
+        <p>A public record of every projection, written down before the outcome is known.</p>
+      </div>
+    </div>
+
+    <div class="container content">
+      <div class="note" role="note">
+        <p><strong>Log before outcome.</strong> Each projection is added to this log on the day it is made, with its model, horizon, and projected price. The actual price and error are filled in only after the horizon has passed. Entries are never edited after the fact, so the log can't be tuned with hindsight.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Logged projections for XAR</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date Logged</th>
+              <th scope="col">Model</th>
+              <th scope="col">Horizon</th>
+              <th scope="col">Projected Price</th>
+              <th scope="col">Actual Price</th>
+              <th scope="col">Error</th>
+            </tr>
+          </thead>
+          <tbody id="log-body" aria-live="polite">
+            <tr><td class="empty" colspan="6">Loading projections…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <noscript><p class="placeholder">The log table needs JavaScript to load. The raw data is in <a href="data/projections.json">data/projections.json</a>.</p></noscript>
+      <p class="prose"><small>Error is the actual price minus the projected price, also shown as a percentage of the projected price. A positive error means the model projected too low.</small></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>For research and education only.</strong> Nothing on this site is investment advice.</p>
+      <p>Source code on <a href="https://github.com/wtmahoney24-design/XAR-Defense-Website">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
