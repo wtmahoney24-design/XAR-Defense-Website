@@ -206,3 +206,8 @@ a.hl:hover { color: var(--navy-2); text-decoration: underline; }
 .si-dialog-box label input { display: block; width: 100%; margin-top: 3px; }
 .snippet { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
 .dlg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Added for this site ---------- */
+.placeholder { color: var(--muted); font-style: italic; font-size: 14px; }
+.phase .pill { font-style: normal; margin-left: 4px; }
+main a, footer a { color: var(--navy-2); }

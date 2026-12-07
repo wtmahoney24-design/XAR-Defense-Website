@@ -1,80 +1,252 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>XAR Defense Analysis</title>
-  <meta name="description" content="A research project studying what drives the price of the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR) and whether driver-based projections can beat simple benchmarks.">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="What drives the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR), and can projections built from those drivers beat simple benchmarks?">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="index.html">XAR <span>Defense</span> Analysis</a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="roadmap.html">Roadmap</a></li>
-          <li><a href="projections.html">Projection Log</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="ticker" aria-hidden="true">XAR</span>
+        <div>
+          <h1>XAR Defense Analysis</h1>
+          <p class="sub">What drives the SPDR S&amp;P Aerospace &amp; Defense ETF, and can we project it?</p>
+        </div>
+      </div>
+      <nav id="tabs" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#watch">XAR Watch</a>
+        <a href="#drivers">Drivers</a>
+        <a href="#index">Strength Index</a>
+        <a href="#projections">Projections</a>
+        <a href="#findings">Findings</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="container">
-        <p class="eyebrow">Research project</p>
-        <h1 id="page-title">XAR Defense Analysis</h1>
-        <p class="question"><strong>The core question:</strong> What drives the price of the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR), and can projections built from those drivers beat simple benchmarks?</p>
+  <main class="wrap">
+    <!-- OVERVIEW -->
+    <section id="overview" class="page">
+      <div class="stats" id="stats"></div>
+
+      <h2>The core question</h2>
+      <p>What drives the price of the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR), and can projections built from those drivers beat simple benchmarks?</p>
+
+      <h2>Summary</h2>
+      <p>The XAR Defense Analysis studies what moves XAR, an equal-weighted basket of aerospace and defense companies. It combines price history, geopolitical risk data, and a custom News Strength Index that scores defense headlines, then builds price projections from four models and compares them against analyst consensus. Every projection is logged when it is made and checked later against the actual outcome, with no hindsight allowed in backtests.</p>
+
+      <h2>Why it's tricky</h2>
+      <ul>
+        <li><b>It's a basket</b>: XAR holds many companies, so the analysis has to separate market-wide moves from defense-specific drivers.</li>
+        <li><b>It's equal-weighted</b>: smaller firms matter as much as large contractors like Lockheed Martin and RTX.</li>
+        <li><b>It's partly commercial aerospace</b>: those holdings make air-travel demand a factor too.</li>
+      </ul>
+
+      <h2>Data sources</h2>
+      <ul>
+        <li><b>XAR and S&amp;P 500 price history</b> from Yahoo Finance. The S&amp;P 500 is used to separate market-wide moves from defense-specific ones.</li>
+        <li><b>Geopolitical risk data</b>.</li>
+        <li><b>Defense news headlines</b>, scored by the News Strength Index (see the <a href="#index">Strength Index</a> tab).</li>
+        <li><b>Analyst consensus price targets</b> for XAR's top holdings, used as the benchmark every model is compared against.</li>
+      </ul>
+      <p class="placeholder">[Exact date ranges and dataset versions coming in Phase 1]</p>
+
+      <h2>News Strength Index scoring</h2>
+      <p>A custom index that works like card counting. Each defense news article is scored +1, 0 or −1, and the running count tracks whether the news flow is leaning toward or away from defense spending.</p>
+      <div class="rules">
+        <div class="rule plus"><b class="pos">+1</b> Supportive of defense demand: conflict escalation, budget increases, major contract wins</div>
+        <div class="rule zero"><b>0</b> Neutral: no clear directional signal</div>
+        <div class="rule minus"><b class="neg">−1</b> Negative for defense demand: ceasefires, budget cuts, program cancellations</div>
+      </div>
+
+      <h2>Models</h2>
+      <ol>
+        <li><b>Baseline Monte Carlo simulation</b>: simulates many possible future price paths from XAR's historical behavior. The reference point the other models have to beat.</li>
+        <li><b>Monte Carlo adjusted by the News Strength Index</b>: the same simulation, with its assumptions shifted by the current index reading.</li>
+        <li><b>Factor regression</b>: how much of XAR's movement is explained by the broader market and by defense-specific drivers.</li>
+        <li><b>Event studies</b>: how XAR has behaved around conflict outbreaks and National Defense Authorization Act (NDAA) signings.</li>
+      </ol>
+      <p>Every model's projections are compared against analyst consensus.</p>
+      <p class="placeholder">[Model specifications and parameters coming in Phase 4]</p>
+
+      <h2>Phases</h2>
+      <div class="phases">
+        <div class="phase"><span>1</span><b>Setup</b> <i class="pill">Planned</i><p>Gather price history, geopolitical risk data, news headlines, and analyst targets.</p></div>
+        <div class="phase"><span>2</span><b>Drivers</b> <i class="pill">Planned</i><p>Separate market-wide moves from defense-specific and air-travel drivers.</p></div>
+        <div class="phase"><span>3</span><b>Index</b> <i class="pill">Planned</i><p>Build the News Strength Index from scored defense headlines.</p></div>
+        <div class="phase"><span>4</span><b>Projections</b> <i class="pill">Planned</i><p>Run the four models and produce price projections.</p></div>
+        <div class="phase"><span>5</span><b>Track</b> <i class="pill">Planned</i><p>Log each projection when it's made and record actual outcomes.</p></div>
+        <div class="phase"><span>6</span><b>Evaluate</b> <i class="pill">Planned</i><p>Compare the models against each other and against analyst consensus.</p></div>
+      </div>
+      <p class="note"><b>Ground rules:</b> no hindsight in backtests (use only information available on each date), and every projection is logged when it's made, then checked later against the actual outcome.</p>
+
+      <h2>About</h2>
+      <p>The XAR Defense Analysis is an independent research project. Its methods are documented openly, and its projections are logged before their outcomes are known so they can be judged fairly.</p>
+      <p class="placeholder">[Author bio coming soon]</p>
+      <p>Find more of my work on GitHub: <a href="https://github.com/wtmahoney24-design">github.com/wtmahoney24-design</a>.</p>
+      <p class="note"><b>For research and education only. This is not investment advice.</b> Nothing on this site is a recommendation to buy, sell, or hold XAR or any other security. Projections are experimental, may be wrong, and should not be used to make investment decisions. Past performance does not predict future results.</p>
+    </section>
+
+    <!-- XAR WATCH -->
+    <section id="watch" class="page">
+      <div id="watchEmpty" class="empty-card" hidden>
+        <h2>Market data is on its way</h2>
+        <p class="muted">The price and news feed are fetched by a scheduled job on GitHub every couple of hours on weekdays. Once it has run, this tab fills in automatically.</p>
+      </div>
+      <div id="watchBody">
+        <div class="quote-head">
+          <div>
+            <div class="q-name"><span class="q-sym">XAR</span> SPDR S&amp;P Aerospace &amp; Defense ETF <span class="muted">· NYSE Arca</span></div>
+            <div class="q-price-row"><span id="qPrice" class="q-price">—</span><span id="qChange" class="q-change">—</span></div>
+            <div id="qAsOf" class="muted small">—</div>
+          </div>
+          <div class="signals" id="signals"></div>
+        </div>
+
+        <div class="watch-grid">
+          <div class="watch-main">
+            <div class="chart-card">
+              <div class="chart-toolbar">
+                <div class="seg" id="rangeBtns"></div>
+                <div class="seg" id="typeBtns"></div>
+                <div class="seg" id="overlayBtns"></div>
+              </div>
+              <div id="legend" class="legend"></div>
+              <div id="cmpNote" class="cmp-note" hidden>Comparing % change from the first bar on screen. Moving averages are hidden while comparing.</div>
+              <div id="priceChart" class="pane pane-main"></div>
+              <div class="pane-label">RSI (14) <span id="rsiLegend"></span></div>
+              <div id="rsiChart" class="pane pane-sub"></div>
+            </div>
+
+            <h3 class="sec">Key statistics</h3>
+            <div class="kstats" id="keyStats"></div>
+
+            <div class="range52" id="range52"></div>
+
+            <h3 class="sec">Performance vs. benchmarks</h3>
+            <div class="tablewrap"><table id="perfTable"></table></div>
+          </div>
+
+          <aside class="watch-side">
+            <div class="news-card">
+              <div class="news-head"><h3>Defense headlines</h3><span class="muted small" id="newsUpdated"></span></div>
+              <div class="filters" id="newsFilters"></div>
+              <div id="newsList"></div>
+            </div>
+          </aside>
+        </div>
+        <p class="muted small">Prices from Yahoo Finance via yfinance, delayed and refreshed about every 2 hours on weekdays. Headlines from Google News, Defense News and Breaking Defense. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts. Not investment advice.</p>
       </div>
     </section>
 
-    <div class="container content">
-      <section class="prose" aria-labelledby="summary">
-        <h2 id="summary">Summary</h2>
-        <p>The XAR Defense Analysis studies what moves XAR, an equal-weighted basket of aerospace and defense companies. It combines price history, geopolitical risk data, and a custom News Strength Index that scores defense headlines, then builds price projections from four models and compares them against analyst consensus. Every projection is logged when it is made and checked later against the actual outcome, with no hindsight allowed in backtests.</p>
+    <!-- DRIVERS -->
+    <section id="drivers" class="page">
+      <h2>Candidate drivers</h2>
+      <p class="muted">Measure the market factor first, so that a "driver" isn't just the whole market moving. Click a driver marked <span class="pill blue">Analysis</span> to open its regression. Analyses refresh automatically with the market data.</p>
+      <div class="filters" id="driverFilters"></div>
+      <div class="tablewrap"><table id="driverTable"></table></div>
+    </section>
 
-        <h2 id="tricky">Why it's tricky</h2>
-        <ul>
-          <li><strong>It's a basket.</strong> XAR holds many companies, so the analysis has to separate market-wide moves from defense-specific drivers.</li>
-          <li><strong>It's equal-weighted.</strong> Smaller firms matter as much as large contractors like Lockheed Martin and RTX.</li>
-          <li><strong>It's partly commercial aerospace.</strong> Those holdings make air-travel demand a factor too.</li>
-        </ul>
-      </section>
+    <!-- STRENGTH INDEX -->
+    <section id="index" class="page">
+      <h2>News Strength Index</h2>
+      <p class="muted">Card counting on defense headlines. Every headline is scored <b class="pos">+1</b> (good for XAR), <b>0</b> or <b class="neg">−1</b> (bad for XAR) by keyword rules (off-topic stories are ignored), and the scores are added up into a running total that fades over time: each score counts fully on its day and loses half its weight every <b id="siHalf">14</b> days. Scores can be overridden by hand.</p>
+      <div id="siEmpty" class="empty-card" hidden><h2>Collecting headlines…</h2><p class="muted">The index is built by a job on GitHub. It appears here once the first run finishes.</p></div>
+      <div id="siBody">
+        <div class="stats" id="siStats"></div>
 
-      <section aria-labelledby="explore">
-        <h2 id="explore">Explore the project</h2>
-        <ul class="card-grid">
-          <li class="card">
-            <h3><a href="methodology.html">Methodology</a></h3>
-            <p>Data sources, the News Strength Index scoring rules, and the four models.</p>
-          </li>
-          <li class="card">
-            <h3><a href="roadmap.html">Roadmap</a></h3>
-            <p>The six project phases, from setup to evaluation, and where each one stands.</p>
-          </li>
-          <li class="card">
-            <h3><a href="projections.html">Projection Log</a></h3>
-            <p>Every projection, recorded before the outcome is known and checked against it later.</p>
-          </li>
-          <li class="card">
-            <h3><a href="about.html">About</a></h3>
-            <p>The project, its author, and the research-only disclaimer.</p>
-          </li>
-        </ul>
-      </section>
-    </div>
+        <div class="chart-card">
+          <div class="chart-toolbar">
+            <div class="seg" id="siRange"></div>
+            <div class="seg" id="siMode"></div>
+            <div class="seg" id="siOverlay"></div>
+          </div>
+          <div id="siLegend" class="legend"></div>
+          <div id="siChart" class="pane" style="height:340px"></div>
+          <div class="pane-label">Headlines per week <span class="muted">(click a bar or the chart to open that month's headlines below)</span></div>
+          <div id="siVolChart" class="pane" style="height:90px"></div>
+        </div>
+
+        <h3 class="sec" id="siLogTitle">Headline log</h3>
+        <div class="log-controls">
+          <select id="siMonth"></select>
+          <div class="seg" id="siScoreFilter"></div>
+          <input id="siSearch" type="search" placeholder="Search headlines…">
+          <span class="muted small" id="siCount"></span>
+        </div>
+        <div class="tablewrap"><table id="siTable"></table></div>
+        <div class="muted small" id="siMore"></div>
+
+        <div class="si-two">
+          <div>
+            <h3 class="sec">Does it work? Backtest</h3>
+            <p class="muted small">Monthly regressions of XAR returns on the index. "XAR minus S&amp;P 500" removes the general market so the test is about defense-specific moves. "Predict next month" uses only information available at the end of the previous month.</p>
+            <div class="tablewrap"><table id="siBacktest"></table></div>
+            <p class="small"><a href="#drivers" id="siDriverLink">See the full regression panel on the Drivers tab →</a></p>
+          </div>
+          <div>
+            <h3 class="sec">Scoring rules</h3>
+            <p class="muted small">A headline's score is the sign of the sum of the weights of the rules it matches. Edit <a href="https://github.com/wtmahoney24-design/XAR-Defense-Website/edit/main/data/scoring_rules.json" target="_blank" rel="noopener">data/scoring_rules.json</a> to change them; everything is rescored on the next run.</p>
+            <div class="tablewrap"><table id="siRules"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="siDialog" class="si-dialog" hidden>
+        <div class="si-dialog-box">
+          <h3>Change this headline's score</h3>
+          <p id="siDlgTitle" class="si-dlg-title"></p>
+          <p class="muted small" id="siDlgAuto"></p>
+          <div class="seg" id="siDlgScore"></div>
+          <label class="small">Your name <input id="siDlgBy" placeholder="e.g. Will"></label>
+          <label class="small">Why <input id="siDlgNote" placeholder="e.g. 'strike' here is a labor strike"></label>
+          <p class="small"><b>To save it:</b> copy the line below, open the overrides file on GitHub, paste it inside <code>"overrides": { }</code> (add a comma if there are other entries), and commit. Or just ask Claude to change it for you.</p>
+          <pre id="siDlgSnippet" class="snippet"></pre>
+          <div class="dlg-actions">
+            <button id="siDlgCopy" class="btn">Copy line</button>
+            <a class="btn" href="https://github.com/wtmahoney24-design/XAR-Defense-Website/edit/main/data/score_overrides.json" target="_blank" rel="noopener">Open overrides file ↗</a>
+            <button id="siDlgClose" class="btn ghost">Close</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTIONS -->
+    <section id="projections" class="page">
+      <h2>Projection log</h2>
+      <p class="muted"><b>Log before outcome.</b> Each projection is added on the day it is made, with its method, target date, and projected price. The actual price is filled in only after the target date passes, and entries are never edited after the fact, so the log can't be tuned with hindsight. Edit <code>data/projections.js</code>.</p>
+      <p class="placeholder">[First projections coming in Phase 4. Results coming in Phase 6]</p>
+      <div class="stats" id="projStats"></div>
+      <div class="tablewrap"><table id="projTable"></table></div>
+    </section>
+
+    <!-- FINDINGS -->
+    <section id="findings" class="page">
+      <h2>Findings</h2>
+      <p class="muted">A running journal of what the project has learned. Edit <code>data/findings.js</code>.</p>
+      <p class="placeholder">[Findings coming as each phase completes]</p>
+      <div class="filters" id="findingFilters"></div>
+      <div id="findingList"></div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p><strong>For research and education only.</strong> Nothing on this site is investment advice.</p>
-      <p>Source code on <a href="https://github.com/wtmahoney24-design/XAR-Defense-Website">GitHub</a>.</p>
-    </div>
-  </footer>
+  <footer class="wrap muted"><b>For research and education only. Not investment advice.</b> Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts. Source code on <a href="https://github.com/wtmahoney24-design/XAR-Defense-Website">GitHub</a>.</footer>
+
+  <script src="data/drivers.js"></script>
+  <script src="data/strength.js"></script>
+  <script src="data/projections.js"></script>
+  <script src="data/findings.js"></script>
+  <script src="data/results.js"></script>
+  <script src="data/market.js"></script>
+  <script src="assets/vendor/lightweight-charts.standalone.production.js"></script>
+  <script src="data/drivers_results.js"></script>
+  <script src="assets/drivers.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/watch.js"></script>
+  <script src="assets/strength.js"></script>
 </body>
 </html>
