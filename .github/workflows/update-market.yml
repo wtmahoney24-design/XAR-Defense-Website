@@ -12,6 +12,7 @@ on:
       - scripts/fetch_market.py
       - scripts/drivers_analysis.py
       - scripts/strength_index.py
+      - scripts/advice_data.py
       - data/scoring_rules.json
       - data/score_overrides.json
       - .github/workflows/update-market.yml
@@ -46,11 +47,14 @@ jobs:
       - name: Run driver analyses
         run: python scripts/drivers_analysis.py
 
+      - name: Build Advice tab data (monthly total returns)
+        run: python scripts/advice_data.py
+
       - name: Commit if changed
         run: |
           git config user.name "market-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.js data/drivers_results.js data/strength.js data/strength_daily.csv data/news
+          git add data/market.js data/drivers_results.js data/strength.js data/strength_daily.csv data/news data/advice_data.js
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
