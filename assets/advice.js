@@ -326,8 +326,8 @@
     } else if (extra === "fees") extraLine = `With an extra ${num(I.extraFee)}% fee: up to ${lbl(bExtra)} meets the limit${bExtra === bBase ? " (no change)" : ""}.`;
     else extraLine = `If the index flips negative: up to ${lbl(bExtra)} meets the limit${bExtra === bBase ? " (no change, because the index has almost no measured effect)" : ""}.`;
     $("#advRec").innerHTML = `
-      <div class="adv-rec-main"><span class="l">Recommendation</span><span class="v">${rec === null ? "Keep 0% in XAR" : `Up to ${rec}% in XAR`}</span>
-      <span class="s">${rec === null ? "No allocation meets the loss limit in both cases." : `The largest allocation that keeps the loss within ${I.limit}% in both the baseline and the less favorable case.`}</span></div>
+      <div class="adv-rec-main"><span class="l">Recommendation</span><span class="v">${rec === null || rec === 0 ? "Keep 0% in XAR" : `Up to ${rec}% in XAR`}</span>
+      <span class="s">${rec === null ? "No allocation meets the loss limit in both cases." : rec === 0 ? "Only staying fully in SPY meets the loss limit in both cases." : `The largest allocation that keeps the loss within ${I.limit}% in both the baseline and the less favorable case.`}</span></div>
       <ul>
         <li><b>Baseline:</b> up to ${lbl(bBase)} keeps a 1-in-${Math.round(100 / I.conf)} bad year within the ${I.limit}% limit.</li>
         <li><b>Less favorable:</b> up to ${lbl(bLess)} meets the limit (${results[1].sc.basis === "exp" ? "expected outcome of a weak year" : "bad-market outcome of a weak year"}).</li>
