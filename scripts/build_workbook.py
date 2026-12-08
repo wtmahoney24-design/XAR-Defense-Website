@@ -7,8 +7,9 @@ Data comes from data/advice_data.js (scripts/advice_data.py) plus two reference 
 from the site (the Drivers tab regression and the Strength Index backtest), which the
 Checks sheet compares against.
 
-The workbook only changes when a new month of data completes, so this script skips the
-rebuild if the data hasn't changed (pass --force to rebuild anyway).
+The workbook only changes when a new month of returns completes, so this script skips the
+rebuild otherwise (pass --force to rebuild anyway). The month-end Strength Index values in it
+refresh at the next monthly rebuild.
 """
 import hashlib
 import json
@@ -497,8 +498,10 @@ def main():
     drv = load_js(ROOT / "data" / "drivers_results.js")["drivers"]["S&P 500 returns"]
     S = load_js(ROOT / "data" / "strength.js")
     bt = next(b for b in S["backtest"] if b["kind"] == "Predict next month" and b["y"] == "Next month XAR return")
-    src = json.dumps([data["months"], drv["coef"]["beta"]["est"], drv["r2"], bt["coef"], bt["p"],
-                      Path(__file__).read_text(encoding="utf-8")], sort_keys=True)
+    # Rebuild only when a month of returns completes (or this script changes). The Strength Index
+    # values are rescored for a few weeks after each month ends, so they are left out of the
+    # check; they refresh with the next monthly rebuild.
+    src = json.dumps([[m[:4] for m in data["months"]], Path(__file__).read_text(encoding="utf-8")], sort_keys=True)
     digest = hashlib.sha256(src.encode()).hexdigest()
     if not force and OUT.exists() and STAMP.exists() and STAMP.read_text().strip() == digest:
         print("Workbook up to date; no rebuild needed")
