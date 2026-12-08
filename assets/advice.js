@@ -206,6 +206,7 @@
     <h2>Advice: should the client add XAR?</h2>
     <p class="muted">A client has <b>$100,000</b> in an S&amp;P 500 fund (SPY) and asks whether to move part of it into XAR for the next <b>12 months</b>, and if so how much: <b>0%, 10%, 25% or 50%</b>. They don't want to lose more than <b>15%</b> in a bad market. Change any input below and every result, chart and check updates.</p>
     <div class="adv-rec" id="advRec" aria-live="polite"></div>
+    <p class="small"><a class="btn small" href="analysis/XAR_Advice_Model.xlsx" download>Download the Excel model (.xlsx)</a> <span class="muted">Same formulas, with every input editable in Excel. Rebuilt automatically when a new month of data completes.</span></p>
 
     <details class="adv-inputs" open>
       <summary>Inputs <span class="muted small">(defaults come from the data; edited values are highlighted)</span></summary>
