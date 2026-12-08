@@ -499,9 +499,11 @@ def main():
     S = load_js(ROOT / "data" / "strength.js")
     bt = next(b for b in S["backtest"] if b["kind"] == "Predict next month" and b["y"] == "Next month XAR return")
     # Rebuild only when a month of returns completes (or this script changes). The Strength Index
-    # values are rescored for a few weeks after each month ends, so they are left out of the
-    # check; they refresh with the next monthly rebuild.
-    src = json.dumps([[m[:4] for m in data["months"]], Path(__file__).read_text(encoding="utf-8")], sort_keys=True)
+    # values are rescored for a few weeks after each month ends; they refresh with the next
+    # monthly rebuild.
+    # Yahoo's dividend-adjusted prices also wobble in the 4th decimal between downloads, so the
+    # check is on which months exist, not on their exact values.
+    src = json.dumps([[m[0] for m in data["months"]], Path(__file__).read_text(encoding="utf-8")], sort_keys=True)
     digest = hashlib.sha256(src.encode()).hexdigest()
     if not force and OUT.exists() and STAMP.exists() and STAMP.read_text().strip() == digest:
         print("Workbook up to date; no rebuild needed")
