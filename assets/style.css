@@ -209,7 +209,7 @@ a.hl:hover { color: var(--navy-2); text-decoration: underline; }
 
 /* ---------- Added for this site ---------- */
 .placeholder { color: var(--muted); font-style: italic; font-size: 14px; }
-.phase .pill { font-style: normal; margin-left: 4px; }
+.phase .pill { font-style: normal; display: table; margin: 6px 0 0; }
 main a, footer a { color: var(--navy-2); }
 
 /* ---------- Advice tab ---------- */
