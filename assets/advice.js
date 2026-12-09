@@ -204,7 +204,7 @@
   const groups = [...new Set(FIELDS.map((f) => f.g))];
   root.innerHTML = `
     <h2>Advice: should the client add XAR?</h2>
-    <p class="muted">A client has <b>$100,000</b> in an S&amp;P 500 fund (SPY) and asks whether to move part of it into XAR for the next <b>12 months</b>, and if so how much: <b>0%, 10%, 25% or 50%</b>. They don't want to lose more than <b>15%</b> in a bad market. Change any input below and every result, chart and check updates.</p>
+    <p class="muted" id="advIntro"></p>
     <div class="adv-rec" id="advRec" aria-live="polite"></div>
     <p class="small"><a class="btn small" href="analysis/XAR_Advice_Model.xlsx" download>Download the Excel model (.xlsx)</a> <span class="muted">Same formulas, with every input editable in Excel. Rebuilt automatically when a new month of data completes.</span></p>
 
@@ -282,7 +282,7 @@
       const el = $("#in_" + f.id), d = DEF[f.id];
       const edited = String(el.value).trim() !== String(d);
       el.classList.toggle("edited", edited);
-      $("#def_" + f.id).textContent = edited ? `default ${d}` : "";
+      $("#def_" + f.id).textContent = edited ? `changed from ${d} (default)` : "";
     });
   }
 
@@ -296,6 +296,8 @@
     const H = history(I.window);
     $("#advWindowNote").textContent = `Data: ${H.n} months, ${H.from} to ${H.to}. Changing the window resets the historical inputs to that window.`;
     const allocs = parseAllocs(I.allocs);
+    const allocText = allocs.length > 1 ? allocs.slice(0, -1).map((a) => a + "%").join(", ") + " or " + allocs[allocs.length - 1] + "%" : allocs.map((a) => a + "%").join("");
+    $("#advIntro").innerHTML = `A client has <b>${usd(I.amount)}</b> in an S&amp;P 500 fund (SPY) and asks whether to move part of it into XAR for the next <b>${I.horizon} month${I.horizon === 1 ? "" : "s"}</b>, and if so how much: <b>${allocText || "—"}</b>. They don't want to lose more than <b>${num(I.limit, 0)}%</b> in a bad market. Change any input below and every result, chart and scenario check updates. Results marked <i>from the data</i> (the beta check and the Strength Index backtest) test the raw data itself, so they don't change with the inputs.`;
     const S = scenarios(I, H);
     const floor = I.amount * (1 - I.limit / 100);
 
@@ -403,7 +405,7 @@
     if (!BT) { $("#advBacktest").innerHTML = `<p class="muted">Strength Index backtest results aren't available yet.</p>`; return; }
     const sig = BT.p < 0.05;
     $("#advBacktest").innerHTML = `
-      <p>The site's backtest (Strength Index tab, "Does it work?") asks whether the index level at the end of one month predicts XAR's return the next month, using only information available at the time.</p>
+      <p><span class="pill blue">from the data</span> The site's backtest (Strength Index tab, "Does it work?") asks whether the index level at the end of one month predicts XAR's return the next month, using only information available at the time.</p>
       <div class="dstats">
         <div class="dstat"><div class="l">Slope</div><div class="v">${num(BT.coef, 4)}</div><div class="s">% next-month XAR return per index point</div></div>
         <div class="dstat"><div class="l">p-value</div><div class="v">${num(BT.p, 2)}</div><div class="s">${sig ? "statistically significant" : "not significant (needs < 0.05)"}</div></div>
@@ -435,7 +437,7 @@
     const vols = [15, 20, 25, 30, 35];
     const sens = allocs.map((a) => `<tr><td>${a}% XAR</td>${vols.map((v) => { const sc = { ...S[0], vr: v / 100 }; const c = closed(a / 100, sc, I); return `<td class="num ${c.bad < I.amount * (1 - I.limit / 100) ? "neg" : ""}">${usd(c.bad)}</td>`; }).join("")}</tr>`).join("");
     $("#advChecks").innerHTML = `
-      <h4>1. Beta matches the Drivers tab</h4>
+      <h4>1. Beta matches the Drivers tab <span class="pill blue">from the data</span></h4>
       <p class="small muted">Recalculated from the raw monthly returns in <code>data/advice_data.js</code> (last 60 months), separately from the Python regression.</p>
       ${betaRow}
       <h4>2. Shortcut formula vs. 10,000-path Monte Carlo</h4>
