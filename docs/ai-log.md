@@ -40,7 +40,7 @@ The agent completed this in steps, stopping for our approval:
 
 ## 2026-12-07 3:04 pm: Content edit
 
-- We had the agent remove the "Why it's tricky" and "About" sections from the Overview. Their content was background we'd rather explain ourselves in the report and video. [CONFIRM: reason]
+- We had the agent remove the "Why it's tricky" and "About" sections from the Overview. Their content was background we'd rather explain ourselves in the report and video, and the About section still held placeholder text ("[Author bio coming soon]"). We wanted the Overview to lead with the project itself.
 
 ## 2026-12-07 3:08 pm: Planning the class project with AI
 
@@ -56,7 +56,7 @@ The agent completed this in steps, stopping for our approval:
 2. **The Strength Index has no predictive power.** Our own backtest found that the month-end index level doesn't predict next month's XAR return (slope 0.0029, p = 0.91, R² = 0.0002, 66 months). An "index flips negative" question would have rested on an effect the data doesn't show.
 3. **The data couldn't support two of the checks we asked for.** `market.js` has price-only data, while the Drivers tab's beta uses total returns, so a recalculated beta wouldn't match. There was also no ITA price history.
 
-**We chose:** a weak-year less favorable case (SPY −5%, a −5 point defense shock, 1.25× volatility) with the −20% crash kept as a separate stress row; "ITA instead of XAR" as the additional question; and a new data step (`scripts/advice_data.py`) for monthly total returns. All three were the agent's recommended options. [CONFIRM: did we accept them because we agreed, or for speed? Say which in the video.]
+**We chose:** a weak-year less favorable case (SPY −5%, a −5 point defense shock, 1.25× volatility) with the −20% crash kept as a separate stress row; "ITA instead of XAR" as the additional question; and a new data step (`scripts/advice_data.py`) for monthly total returns. All three were the agent's recommended options. We accepted them because we agreed: each one fixed a problem the data showed (every option failing at −20%, an index with p = 0.91, and no ITA or total-return data). We checked the key numbers ourselves afterward rather than taking them on trust.
 
 **What the agent built:**
 - The Advice tab on the site.
@@ -75,12 +75,24 @@ The agent completed this in steps, stopping for our approval:
 - **Formula problem:** the first workbook used `NORM.S.INV` and `NORM.S.DIST`, which need a special prefix in files written by its Excel library. It switched to `NORMSINV` and `NORMSDIST`, which give identical results.
 - **Layout:** scenario tables were too narrow and the chart axes showed odd values, so it fixed the layout.
 
-**A decision the agent made on its own, which we need to review:** even the weak-year case failed for every allocation (including 0%) when tested on its own 1-in-20 bad outcome, because that counts bad luck twice. The agent changed the default test for that case to the weak year's *expected* outcome and added a switch to change it back. [CONFIRM: do we agree? This is a good example for the video.]
+**A decision the agent made on its own, which we need to review:** even the weak-year case failed for every allocation (including 0%) when tested on its own 1-in-20 bad outcome, because that counts bad luck twice. The agent changed the default test for that case to the weak year's *expected* outcome and added a switch to change it back. We agree: the less favorable case is already a bad year, so testing a 1-in-20 outcome inside it counts bad luck twice. We kept the switch so a grader can test it the stricter way.
 
 - [SCREENSHOT: the agent's three-problem report and our answers]
 - [SCREENSHOT: Advice tab recommendation box]
 - [SCREENSHOT: Checks section: beta match and Monte Carlo comparison]
 - [SCREENSHOT: Excel Checks sheet, all OK]
+
+## 2026-12-09: Independent verification and final site fixes (Claude chat with repo access)
+
+- **Independent check:** we asked Claude for a spreadsheet proving the website's analysis. It ran the site's own unchanged `assets/advice.js` on the same data to capture every displayed number, then built `XAR_Advice_Verification.xlsx`, which recalculates everything in Excel from the raw monthly returns (AVERAGE, STDEV.S, CORREL, SLOPE, NORM.S.INV, NORM.S.DIST) and runs its own 10,000-path Monte Carlo with different random numbers. Result: 73 of 73 checks pass, including six calculator-style hand checks with typed numbers.
+- **Site fixes we asked for after reviewing the site:**
+  - Filled the empty Findings and Projections tabs with six findings and one 12-month projection logged before its outcome.
+  - Rewrote the Overview, which still described work we hadn't done (geopolitical risk data, four models, analyst consensus). It now matches the finished project and lists those items as next steps.
+  - Made the Advice tab's intro update with the inputs, and changed the edited-input note from "default X" to "changed from X (default)."
+  - Fixed wording that read "up to none of the choices" when no allocation met the limit.
+- **AI mistake we caught:** Claude first told us the Drivers table showed five tested drivers as "Not tested." After checking the live page it found the table pulls its status from the analysis results and already shows them as Significant, and it corrected itself. We declined the change it had proposed.
+- **Decision we made differently from the AI:** Claude offered to relabel the five untested drivers as "next steps." We kept the table as it was and covered those drivers in the Overview and the report's limitations instead.
+- **Sensitivity results re-verified on the live site** (one input changed at a time): 120-month window → up to 50%; XAR volatility 30% or 35% → up to 10%; weak year at SPY −15% or −20% → 0%; loss limit 10% → 0%; loss limit 25% → up to 50%.
 
 ## Next entries (to add)
 

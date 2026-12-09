@@ -1,9 +1,9 @@
 # Should you add XAR to your portfolio? Draft report
 
-**Prepared for:** [CLIENT NAME]
+**Prepared for:** Jordan Ellis (fictional client)
 **Prepared by:** Will Mahoney and Nathaniel Hughes
-**Date:** [DATE]
-**Data:** monthly total returns through November 2026; model run December 7, 2026
+**Date:** December 9, 2026
+**Data:** monthly total returns through November 2026; model run December 9, 2026
 
 > For research and education only. This is not investment advice.
 
@@ -13,11 +13,11 @@ Every number in this draft comes from the Advice tab (https://wtmahoney24-design
 
 ## 1. Recommendation
 
-**Move up to 25% of the portfolio ($25,000) into XAR, and no more.** [CONFIRM final wording]
+**Move up to 25% of the portfolio ($25,000) into XAR, and no more.**
 
 - At 25% in XAR, a 1-in-20 bad year still leaves an estimated **$86,191**, above the **$85,000** floor your 15% loss limit sets. Expected value after 12 months: **$114,223**, vs. **$112,780** for staying 100% in SPY. [Scenarios, Baseline]
 - At 50%, a 1-in-20 bad year leaves **$84,589**, below the floor, so 50% doesn't meet your limit. [Scenarios, Baseline]
-- **Consider ITA instead of XAR.** Over the last five years, ITA (cap-weighted aerospace and defense) had a higher return and lower volatility than XAR (equal-weight). At 25%, ITA's bad-market value is **$88,332** vs. **$86,191** for XAR. [Scenarios, ITA instead of XAR] [CONFIRM: include this as part of the recommendation, or as an alternative only?]
+- **Consider ITA instead of XAR.** Over the last five years, ITA (cap-weighted aerospace and defense) had a higher return and lower volatility than XAR (equal-weight). At 25%, ITA's bad-market value is **$88,332** vs. **$86,191** for XAR. [Scenarios, ITA instead of XAR] We present this as an alternative for you to consider, not as part of the main recommendation, because you asked specifically about XAR.
 - **One caution:** in a severe crash (S&P 500 −20%), no stock-only portfolio stays within a 15% loss, with or without XAR. [Stress]
 
 ## 2. Your situation and question
@@ -35,7 +35,7 @@ You hold $100,000 in an S&P 500 fund (SPY) and asked whether to move part of it 
 | ITA | 19.89% | 19.35% | 0.611 |
 
 - **XAR moves with the market.** Its beta to the S&P 500 is **1.056**, and the market explains **49%** of its monthly movement (R² 0.49). [Drivers; matches the site's Drivers tab]
-- **Our News Strength Index doesn't predict returns.** We scored 26,568 defense headlines since May 2021 (+1, 0 or −1 each). A backtest using only information available at the time found that the index level at month end doesn't predict next month's XAR return (p = 0.91) or XAR's return above the S&P 500 (p = 0.70). The model therefore gives it no weight. [Advice tab, Strength Index section]
+- **Our News Strength Index doesn't predict returns.** We collected 26,688 defense headlines since May 2021 and scored the 9,569 that were on topic (+1, 0 or −1 each). A backtest using only information available at the time found that the index level at month end doesn't predict next month's XAR return (p = 0.91) or XAR's return above the S&P 500 (p = 0.70). The model therefore gives it no weight. [Advice tab, Strength Index section]
 - **Method:** each portfolio's expected return and volatility come from the two funds' returns, volatilities and correlation. The 1-in-20 bad-year value assumes 12-month growth is lognormal. A 10,000-path simulation of each fund separately agrees with this shortcut within 0.5%. [Advice tab, Checks; Excel, MonteCarlo]
 
 ## 4. Alternatives and scenarios

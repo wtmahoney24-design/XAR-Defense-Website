@@ -314,25 +314,26 @@
     const rec = both.length ? both[both.length - 1] : null;
     const lbl = (b, risky = "XAR") => (b === null ? "none of the choices" : `${b}% ${risky}`);
     const rank = (b) => (b === null ? -1 : b);
+    const upto = (b, risky = "XAR") => (b === null ? "none of the choices" : `up to ${b}% ${risky}`);
     const changes = bBase === bLess
       ? "The advice doesn't change between the baseline and the less favorable case."
       : rank(bLess) > rank(bBase)
-        ? `The less favorable case doesn't tighten the advice: it allows up to ${lbl(bLess)}, so the baseline's bad-year test (${lbl(bBase)}) is what sets the limit.`
-        : `The advice changes: the baseline allows up to ${lbl(bBase)}, but the less favorable case allows only ${lbl(bLess)}.`;
+        ? `The less favorable case doesn't tighten the advice: it allows ${upto(bLess)}, so the baseline's bad-year test (${lbl(bBase)}) is what sets the limit.`
+        : `The advice changes: the baseline allows ${upto(bBase)}, but the less favorable case allows ${bLess === null ? "none of the choices" : "only " + upto(bLess)}.`;
     let extraLine = "";
     const r2 = results[2];
     if (extra === "ita") {
       const at = rec !== null ? rec : allocs[0];
       const x = results[0].rows.find((r) => r.a === at), y = r2.rows.find((r) => r.a === at);
-      extraLine = `Holding ITA instead: up to ${lbl(bExtra, "ITA")} meets the limit. At ${at}%, ITA's bad-market value is ${usd(y.c.bad)} vs ${usd(x.c.bad)} for XAR, and its expected value is ${usd(y.c.exp)} vs ${usd(x.c.exp)}.`;
-    } else if (extra === "fees") extraLine = `With an extra ${num(I.extraFee)}% fee: up to ${lbl(bExtra)} meets the limit${bExtra === bBase ? " (no change)" : ""}.`;
-    else extraLine = `If the index flips negative: up to ${lbl(bExtra)} meets the limit${bExtra === bBase ? " (no change, because the index has almost no measured effect)" : ""}.`;
+      extraLine = `Holding ITA instead: ${upto(bExtra, "ITA")} meets the limit. At ${at}%, ITA's bad-market value is ${usd(y.c.bad)} vs ${usd(x.c.bad)} for XAR, and its expected value is ${usd(y.c.exp)} vs ${usd(x.c.exp)}.`;
+    } else if (extra === "fees") extraLine = `With an extra ${num(I.extraFee)}% fee: ${upto(bExtra)} meets the limit${bExtra === bBase ? " (no change)" : ""}.`;
+    else extraLine = `If the index flips negative: ${upto(bExtra)} meets the limit${bExtra === bBase ? " (no change, because the index has almost no measured effect)" : ""}.`;
     $("#advRec").innerHTML = `
       <div class="adv-rec-main"><span class="l">Recommendation</span><span class="v">${rec === null || rec === 0 ? "Keep 0% in XAR" : `Up to ${rec}% in XAR`}</span>
       <span class="s">${rec === null ? "No allocation meets the loss limit in both cases." : rec === 0 ? "Only staying fully in SPY meets the loss limit in both cases." : `The largest allocation that keeps the loss within ${I.limit}% in both the baseline and the less favorable case.`}</span></div>
       <ul>
-        <li><b>Baseline:</b> up to ${lbl(bBase)} keeps a 1-in-${Math.round(100 / I.conf)} bad year within the ${I.limit}% limit.</li>
-        <li><b>Less favorable:</b> up to ${lbl(bLess)} meets the limit (${results[1].sc.basis === "exp" ? "expected outcome of a weak year" : "bad-market outcome of a weak year"}).</li>
+        <li><b>Baseline:</b> ${upto(bBase)} keeps a 1-in-${Math.round(100 / I.conf)} bad year within the ${I.limit}% limit.</li>
+        <li><b>Less favorable:</b> ${upto(bLess)} meets the limit (${results[1].sc.basis === "exp" ? "expected outcome of a weak year" : "bad-market outcome of a weak year"}).</li>
         <li>${changes}</li>
         <li><b>${esc(r2.sc.name.replace("Additional question: ", "Additional question, "))}:</b> ${extraLine}</li>
       </ul>
