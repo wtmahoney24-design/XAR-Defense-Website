@@ -35,19 +35,22 @@
       <div class="stats" id="stats"></div>
 
       <h2>The core question</h2>
-      <p>What drives the price of the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR), and can projections built from those drivers beat simple benchmarks?</p>
+      <p>What drives the price of the SPDR S&amp;P Aerospace &amp; Defense ETF (XAR), and what does that mean for an investor deciding whether to own it?</p>
+
+      <h2>The client question</h2>
+      <p>A client has $100,000 in an S&amp;P 500 fund (SPY) and asks whether to move part of it into XAR for the next 12 months: 0%, 10%, 25% or 50%. They don't want to lose more than 15% in a bad market. The <a href="#advice">Advice</a> tab answers this with editable inputs, a baseline, a less favorable case and an additional question, and every result is checked a second way.</p>
 
       <h2>Summary</h2>
-      <p>The XAR Defense Analysis studies what moves XAR, an equal-weighted basket of aerospace and defense companies. It combines price history, geopolitical risk data, and a custom News Strength Index that scores defense headlines, then builds price projections from four models and compares them against analyst consensus. Every projection is logged when it is made and checked later against the actual outcome, with no hindsight allowed in backtests.</p>
+      <p>XAR is an equal-weighted basket of aerospace and defense companies. This project measures how much of XAR's movement comes from the overall stock market and other market factors (<a href="#drivers">Drivers</a>), builds a News Strength Index from scored defense headlines and tests whether it predicts XAR's returns (<a href="#index">Strength Index</a>), and turns those results into a recommendation for the client (<a href="#advice">Advice</a>). Projections are logged on the day they are made and checked later against the actual outcome (<a href="#projections">Projections</a>), and what we learned is recorded in <a href="#findings">Findings</a>.</p>
 
       <h2>Data sources</h2>
       <ul>
-        <li><b>XAR and S&amp;P 500 price history</b> from Yahoo Finance. The S&amp;P 500 is used to separate market-wide moves from defense-specific ones.</li>
-        <li><b>Geopolitical risk data</b>.</li>
-        <li><b>Defense news headlines</b>, scored by the News Strength Index (see the <a href="#index">Strength Index</a> tab).</li>
-        <li><b>Analyst consensus price targets</b> for XAR's top holdings, used as the benchmark every model is compared against.</li>
+        <li><b>XAR, S&amp;P 500 (SPY) and ITA prices</b> from Yahoo Finance, dividend-adjusted so returns include dividends. Daily history since 2011; the Drivers and Advice analyses use the last 60 completed months (Dec 2021 to Nov 2026). Prices refresh on weekdays and the models update when a new month completes.</li>
+        <li><b>NASDAQ (QQQ), 10-year Treasury yield and VIX</b> from Yahoo Finance, used as additional market drivers.</li>
+        <li><b>Defense news headlines</b> from Google News, collected since May 2021 (26,688 headlines) and scored by the News Strength Index (see the <a href="#index">Strength Index</a> tab).</li>
+        <li><b>Fund expense ratios</b> from the fund providers' websites (XAR 0.35%, SPY 0.0945%, ITA 0.38%).</li>
       </ul>
-      <p class="placeholder">[Exact date ranges and dataset versions coming in Phase 1]</p>
+      <p class="muted small"><b>Not included yet:</b> geopolitical risk data (Caldara–Iacoviello GPR), analyst consensus price targets, and NDAA/budget event studies. These are the next steps.</p>
 
       <h2>News Strength Index scoring</h2>
       <p>A custom index that works like card counting. Each defense news article is scored +1, 0 or −1, and the running count tracks whether the news flow is leaning toward or away from defense spending.</p>
@@ -59,22 +62,21 @@
 
       <h2>Models</h2>
       <ol>
-        <li><b>Baseline Monte Carlo simulation</b>: simulates many possible future price paths from XAR's historical behavior. The reference point the other models have to beat.</li>
-        <li><b>Monte Carlo adjusted by the News Strength Index</b>: the same simulation, with its assumptions shifted by the current index reading.</li>
-        <li><b>Factor regression</b>: how much of XAR's movement is explained by the broader market and by defense-specific drivers.</li>
-        <li><b>Event studies</b>: how XAR has behaved around conflict outbreaks and National Defense Authorization Act (NDAA) signings.</li>
+        <li><b>Factor regressions</b>: how much of XAR's monthly return is explained by the S&amp;P 500, the NASDAQ, the 10-year yield, the VIX and the Strength Index (OLS, last 60 months). The market factor is measured first so a "driver" isn't just the whole market moving.</li>
+        <li><b>Strength Index backtest</b>: whether the index at the end of one month predicts XAR's return the next month, using only information available at the time.</li>
+        <li><b>Scenario model (Advice tab)</b>: closed-form lognormal formulas give each allocation's expected value, 1-in-20 bad-year value and chance of losing more than the client's limit, under a baseline, a less favorable case and an additional question.</li>
+        <li><b>Monte Carlo check</b>: a 10,000-path simulation of XAR and SPY that confirms the scenario model's results, plus a downloadable Excel model with the same formulas.</li>
       </ol>
-      <p>Every model's projections are compared against analyst consensus.</p>
-      <p class="placeholder">[Model specifications and parameters coming in Phase 4]</p>
+      <p class="muted small"><b>Next steps:</b> event studies around conflict outbreaks and NDAA signings, and comparing projections against analyst consensus.</p>
 
       <h2>Phases</h2>
       <div class="phases">
-        <div class="phase"><span>1</span><b>Setup</b> <i class="pill">Planned</i><p>Gather price history, geopolitical risk data, news headlines, and analyst targets.</p></div>
-        <div class="phase"><span>2</span><b>Drivers</b> <i class="pill">Planned</i><p>Separate market-wide moves from defense-specific and air-travel drivers.</p></div>
-        <div class="phase"><span>3</span><b>Index</b> <i class="pill">Planned</i><p>Build the News Strength Index from scored defense headlines.</p></div>
-        <div class="phase"><span>4</span><b>Projections</b> <i class="pill">Planned</i><p>Run the four models and produce price projections.</p></div>
-        <div class="phase"><span>5</span><b>Track</b> <i class="pill">Planned</i><p>Log each projection when it's made and record actual outcomes.</p></div>
-        <div class="phase"><span>6</span><b>Evaluate</b> <i class="pill">Planned</i><p>Compare the models against each other and against analyst consensus.</p></div>
+        <div class="phase"><span>1</span><b>Setup</b> <i class="pill good">Done</i><p>Gather price history and defense news headlines.</p></div>
+        <div class="phase"><span>2</span><b>Drivers</b> <i class="pill good">Done</i><p>Separate market-wide moves from other drivers.</p></div>
+        <div class="phase"><span>3</span><b>Index</b> <i class="pill good">Done</i><p>Build and backtest the News Strength Index.</p></div>
+        <div class="phase"><span>4</span><b>Advice</b> <i class="pill good">Done</i><p>Answer the client question with scenarios and checks.</p></div>
+        <div class="phase"><span>5</span><b>Track</b> <i class="pill mid">Ongoing</i><p>Log each projection when it's made and record actual outcomes.</p></div>
+        <div class="phase"><span>6</span><b>Evaluate</b> <i class="pill blue">Next step</i><p>Score logged projections and add the not-yet-included data.</p></div>
       </div>
       <p class="note"><b>Ground rules:</b> no hindsight in backtests (use only information available on each date), and every projection is logged when it's made, then checked later against the actual outcome.</p>
     </section>

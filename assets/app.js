@@ -80,7 +80,7 @@
 
   // ---------- Render ----------
   $("#stats").innerHTML =
-    (window.STRENGTH && window.STRENGTH.now ? stat(signed(Math.round(window.STRENGTH.now.index)), "Strength index now") + stat(window.STRENGTH.coverage.articles.toLocaleString(), "Headlines scored") : "") +
+    (window.STRENGTH && window.STRENGTH.now ? stat(signed(Math.round(window.STRENGTH.now.index)), "Strength index now") + stat(window.STRENGTH.coverage.articles.toLocaleString(), "Headlines collected") : "") +
     stat(PROJECTIONS.length, "Projections logged") +
     stat(DRIVERS.filter((d) => d.status === "Significant").length + " / " + DRIVERS.length, "Drivers significant") +
     stat(FINDINGS.length, "Findings") +
